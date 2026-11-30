@@ -3,7 +3,7 @@ import {notFound} from 'next/navigation';
 import styles from "./page.module.css";
 import Steps from "@/components/Steps/Steps";
 import RestaurantCard from "@/components/RestaurantCard/RestaurantCard";
-import restaurantData from "@/data/restaurants.json";
+import restaurantData from "@/data/restaurants.json"; // remplacer par restaurants-test-empty.json pour tester le cas où aucun restaurant n'est disponible
 
 export default function Home() {
   const { restaurants } = restaurantData;
