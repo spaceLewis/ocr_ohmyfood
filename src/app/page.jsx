@@ -1,4 +1,5 @@
 import Image from "next/image";
+import {notFound} from 'next/navigation';
 import styles from "./page.module.css";
 import Steps from "@/components/Steps/Steps";
 import RestaurantCard from "@/components/RestaurantCard/RestaurantCard";
@@ -6,6 +7,11 @@ import restaurantData from "@/data/restaurants.json";
 
 export default function Home() {
   const { restaurants } = restaurantData;
+  console.log(restaurants);
+
+  if (!restaurants || restaurants.length === 0) { // Si aucun restaurant n'est disponible, on affiche la page 404
+    notFound();
+  }
 
   return (
     <>

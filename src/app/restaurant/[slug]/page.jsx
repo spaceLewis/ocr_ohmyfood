@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import { notFound } from 'next/navigation';
 import restaurantsData from '@/data/restaurants.json';
 import RestaurantHeader from '@/components/RestaurantHeader/RestaurantHeader';
 import MenuItem from '@/components/MenuItem/MenuItem';
@@ -6,8 +7,12 @@ import MenuItem from '@/components/MenuItem/MenuItem';
 export default async function RestaurantPage({ params }) {
   const {slug} = await params; // On récupère le slug du restaurant depuis les paramètres de l'URL.
   const restaurant = restaurantsData.restaurants.find( // On cherche le restaurant correspondant au slug.
-    (restaurant) => restaurant.slug === slug[0]
+    (restaurant) => restaurant.slug === slug
   );
+
+  if (!restaurant) {
+    notFound();
+  }
 
   return (
     <>
