@@ -1,16 +1,17 @@
 "use client";
-
+import Link from 'next/link';
 import { useState } from "react";
 import Image from "next/image";
 import styles from "./RestaurantCard.module.css";
 
 export default function RestaurantCard({ restaurant }) {
-  const { name, location, image, isNew } = restaurant;
+  const { name, slug, location, image, isNew } = restaurant;
   const [isLiked, setIsLiked] = useState(false); // Booléen pour suivre si le restaurant est aimé ou non, isLiked est l'état actuel à false par défaut, setIsLiked permet de le mettre à jour
 
   return (
     <article className={styles.card}>
       <div className={styles.imageContainer}>
+        <Link href={`/restaurant/${slug}`}>
         <Image
           src={image}
           alt={`Plat du restaurant ${name}`}
@@ -18,6 +19,7 @@ export default function RestaurantCard({ restaurant }) {
           sizes="100vw"
           className={styles.image}
         />
+        </Link>
         {isNew && <span className={styles.badge}>Nouveau</span>}
       </div>
       <div className={styles.details}>
