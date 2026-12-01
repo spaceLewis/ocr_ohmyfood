@@ -11,12 +11,12 @@ export default function RestaurantCard({ restaurant }) {
   return (
     <article className={styles.card}>
       <div className={styles.imageContainer}>
-        <Link href={`/restaurant/${slug}`}>
+        <Link href={`/restaurant/${slug}`} className={styles.imageLink}>
         <Image
           src={image}
           alt={`Plat du restaurant ${name}`}
           fill
-          sizes="100vw"
+          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw" // Définition des tailles d'image en fonction de la largeur de l'écran (100% pour les petits écrans, 50% pour les écrans moyens, 33% pour les grands écrans)
           className={styles.image}
         />
         </Link>
